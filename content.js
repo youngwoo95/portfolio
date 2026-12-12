@@ -113,7 +113,6 @@ const CONTENT = {
       tags: ["RT-DETR v2", "PaddleOCR", "PyTorch", "Transformers", "OpenCV"],
       links: [
         { label: { ko: "🤗 모델", en: "🤗 Model" }, url: "https://huggingface.co/Ywooo/carplate-ocr" },
-        { label: { ko: "GitHub", en: "GitHub" }, url: "https://github.com/youngwoo95/License-Plate-Recognition-Portfolio" },
       ],
     },
     {
