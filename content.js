@@ -37,7 +37,7 @@ const CONTENT = {
     { group: { ko: "메시징", en: "Messaging" }, items: ["RabbitMQ", "Transactional Outbox"] },
     { group: { ko: "실시간 통신", en: "Real-time" }, items: ["SignalR", "SSE", "FCM", "iOS CallKit"] },
     { group: { ko: "인프라", en: "Infra" }, items: ["Linux", "Ubuntu", "Docker", "Nginx"] },
-    { group: { ko: "AI · 딥러닝", en: "AI · Deep Learning" }, items: ["Python", "PyTorch", "NumPy", "ModernBERT", "YOLO", "OpenCV", "PaddleOCR"] },
+    { group: { ko: "AI · 딥러닝", en: "AI · Deep Learning" }, items: ["Python", "PyTorch", "NumPy", "ModernBERT", "RT-DETR", "YOLO", "OpenCV", "PaddleOCR"] },
     { group: { ko: "생성형 AI", en: "Generative AI" }, items: ["LLM", "RAG", "Semantic Kernel", "LangChain", "Ollama"] },
     { group: { ko: "자동화", en: "Automation" }, items: ["n8n"] },
     { group: { ko: "데스크톱", en: "Desktop" }, items: ["WPF", "WinForms"] },
@@ -105,13 +105,16 @@ const CONTENT = {
     },
     {
       title: { ko: "AI 차량 번호판 인식", en: "AI License Plate Recognition" },
-      metric: { ko: "인식 정확도 85.4% · mAP 0.994", en: "85.4% exact match · mAP 0.994" },
+      metric: { ko: "RT-DETR v2 · PaddleOCR · 모델 공개", en: "RT-DETR v2 · PaddleOCR · model released" },
       desc: {
-        ko: "YOLO11로 번호판을 찾고, 직접 학습시킨 PaddleOCR로 글자를 읽는 파이프라인입니다. OpenCV로 이미지를 보정하고, 신뢰도가 낮은 결과만 멀티모달 LLM(Qwen-VL)으로 다시 확인합니다.",
-        en: "A pipeline that finds plates with YOLO11 and reads them with a custom-trained PaddleOCR. OpenCV handles image correction, and only low-confidence results are re-checked by a multimodal LLM (Qwen-VL).",
+        ko: "RT-DETR v2를 파인튜닝해 번호판을 찾고, 꼭짓점 모델로 번호판 모서리를 잡아 반듯하게 보정한 뒤, 직접 학습시킨 PaddleOCR로 글자를 읽는 파이프라인입니다. 학습한 모델은 Hugging Face에 공개했습니다.",
+        en: "A pipeline that detects plates with a fine-tuned RT-DETR v2, locates plate corners with a dedicated model to rectify them, and reads characters with a custom-trained PaddleOCR. The trained models are published on Hugging Face.",
       },
-      tags: ["YOLO11", "PaddleOCR", "PyTorch", "OpenCV", "Ollama"],
-      links: [{ label: { ko: "GitHub", en: "GitHub" }, url: "https://github.com/youngwoo95/License-Plate-Recognition-Portfolio" }],
+      tags: ["RT-DETR v2", "PaddleOCR", "PyTorch", "Transformers", "OpenCV"],
+      links: [
+        { label: { ko: "🤗 모델", en: "🤗 Model" }, url: "https://huggingface.co/Ywooo/carplate-ocr" },
+        { label: { ko: "GitHub", en: "GitHub" }, url: "https://github.com/youngwoo95/License-Plate-Recognition-Portfolio" },
+      ],
     },
     {
       title: { ko: "3D 모델링", en: "3D Modeling" },
@@ -241,9 +244,9 @@ const CONTENT = {
         },
         {
           period: "26.06 — 26.07",
-          ko: "Vision AI 차량번호판 인식: YOLO11, PaddleOCR, 멀티모달 LLM 보완",
-          en: "Vision AI license plate recognition: YOLO11, PaddleOCR, multimodal LLM fallback",
-          link: "https://github.com/youngwoo95/License-Plate-Recognition-Portfolio",
+          ko: "Vision AI 차량번호판 인식: RT-DETR v2 검출, 꼭짓점 보정, PaddleOCR 인식, Hugging Face 모델 공개",
+          en: "Vision AI license plate recognition: RT-DETR v2 detection, corner rectification, PaddleOCR, model released on Hugging Face",
+          link: "https://huggingface.co/Ywooo/carplate-ocr",
         },
         {
           period: "25.01 — 25.04",
